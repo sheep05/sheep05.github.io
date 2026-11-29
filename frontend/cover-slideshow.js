@@ -3,12 +3,7 @@ import { coverPhoto, slideSrcset, tallCover } from '../lib/cover-assets';
 
 export function installCoverSlideshow(base) {
   const stage = document.querySelector('.cover-frames');
-  const playback = document.querySelector('.cover-playback');
-  const pause = playback.querySelector('.cover-pause');
-  const next = playback.querySelector('.cover-next');
-  const caption = playback.querySelector('.cover-caption');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  let paused = motion.matches || !!navigator.connection?.saveData;
   let menuOpen = false;
   let current = 0;
   let pending;
@@ -42,7 +37,7 @@ export function installCoverSlideshow(base) {
     return frame;
   }
 
-  function canPlay() { return !paused && !menuOpen && !document.hidden; }
+  function canPlay() { return !motion.matches && !navigator.connection?.saveData && !menuOpen && !document.hidden; }
   function nextIndex() {
     for (let step = 1; step < slides.length; step++) {
       const index = (current + step) % slides.length;
@@ -53,12 +48,9 @@ export function installCoverSlideshow(base) {
   function schedule() {
     clearTimeout(advanceTimer);
     clearTimeout(preloadTimer);
-    pause.dataset.paused = String(paused);
-    pause.setAttribute('aria-label', paused ? 'Play slideshow' : 'Pause slideshow');
-    playback.hidden = nextIndex() < 0;
-    if (!ready || changing || playback.hidden || !canPlay()) return;
+    if (!ready || changing || !canPlay() || nextIndex() < 0) return;
     preloadTimer = setTimeout(prepare, 1200);
-    advanceTimer = setTimeout(() => advance(false), 5200);
+    advanceTimer = setTimeout(advance, 5200);
   }
   function prepare() {
     if (pending) return pending;
@@ -69,8 +61,8 @@ export function installCoverSlideshow(base) {
     pending = {index,frame,decoded};
     return pending;
   }
-  async function advance(manual) {
-    if (changing || !ready || menuOpen || document.hidden) return;
+  async function advance() {
+    if (changing || !ready || !canPlay()) return;
     let upcoming = prepare();
     if (!upcoming) return;
     changing = true;
@@ -80,10 +72,10 @@ export function installCoverSlideshow(base) {
       while (upcoming && !(await upcoming.decoded)) {
         unavailable.add(upcoming.index);
         pending = undefined;
-        if (!manual && !canPlay()) return;
+        if (!canPlay()) return;
         upcoming = prepare();
       }
-      if (!upcoming || menuOpen || document.hidden || (!manual && !canPlay())) return;
+      if (!upcoming || !canPlay()) return;
       const previous = stage.firstElementChild;
       previous.setAttribute('aria-hidden','true');
       stage.append(upcoming.frame);
@@ -92,7 +84,6 @@ export function installCoverSlideshow(base) {
       upcoming.frame.classList.add('shown');
       current = upcoming.index;
       pending = undefined;
-      caption.textContent = slides[current].title;
       const animations = upcoming.frame.getAnimations();
       await Promise.allSettled(animations.map(animation => animation.finished));
       previous.remove();
@@ -105,20 +96,16 @@ export function installCoverSlideshow(base) {
   const first = picture(slides[0], true);
   first.classList.add('shown');
   stage.append(first);
-  caption.textContent = slides[0]?.title ?? '';
   first.querySelector('img').decode().catch(() => {
     if (slides[0]) {
       unavailable.add(0);
       const fallback = picture(null, true);
       fallback.classList.add('shown');
       first.replaceWith(fallback);
-      caption.textContent = '';
     }
   }).finally(() => { ready = true; schedule(); });
-  pause.addEventListener('click', () => { paused = !paused; schedule(); });
-  next.addEventListener('click', () => advance(true));
   document.addEventListener('visibilitychange', schedule);
-  motion.addEventListener('change', () => { if (motion.matches) paused = true; schedule(); });
+  motion.addEventListener('change', schedule);
   schedule();
   return { setMenuOpen(open) { menuOpen = open; schedule(); } };
 }

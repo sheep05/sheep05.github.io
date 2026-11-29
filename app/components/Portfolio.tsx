@@ -12,6 +12,7 @@ import { atRegion, chapters, inChapter, regions } from "@/lib/catalog";
 import Atlas from "./Atlas";
 import { galleryRoute } from "@/lib/public-entry";
 import { sampleCollection } from "@/lib/samples";
+import { coverFavoritesAlbum } from "@/lib/cover-assets";
 function Arrow({ diagonal = false }: { diagonal?: boolean }) {
   return <span aria-hidden="true">{diagonal ? "↗" : "↗"}</span>;
 }
@@ -40,7 +41,8 @@ export default function Portfolio({
     ? sampleCollection
     : { albums: [], photos: [] };
   const localAsset = (url: string) => url.startsWith("/") ? assetBase + url.slice(1) : url;
-  const albums = [...initial.albums, ...samples.albums],
+  const coverAlbum = coverFavoritesAlbum(initial.albums);
+  const albums = [...initial.albums.filter(album => album !== coverAlbum), ...samples.albums],
     photos = [...initial.photos, ...samples.photos].map((photo) => ({
       ...photo,
       url: localAsset(photo.url),

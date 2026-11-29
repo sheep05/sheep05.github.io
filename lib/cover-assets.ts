@@ -1,5 +1,9 @@
 import type { PhotoRendition } from './photo-renditions';
-export type CoverSlide = { title: string; alt: string; wide: PhotoRendition[]; tall: PhotoRendition[] };
+import type { Album } from './types';
+export type CoverSlide = { alt: string; wide: PhotoRendition[]; tall: PhotoRendition[] };
+export function coverFavoritesAlbum(albums: Album[]) {
+  return albums.find(album => album.published && album.title.trim().toLowerCase() === 'cover favorites');
+}
 export const tallCover = '(max-aspect-ratio: 3/4)';
 export function slideSrcset(base: string, candidates: PhotoRendition[]) {
   return candidates.map(({url, width}) => `${base}${url.slice(1)} ${width}w`).join(', ');

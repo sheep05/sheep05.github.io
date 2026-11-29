@@ -2,9 +2,9 @@ import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import sharp, { type Sharp } from "sharp";
 import type { Plugin } from "vite";
-import favorites from "../config/cover-favorites.json";
-import type { CoverSlide } from "../lib/cover-assets";
-import type { Photo } from "../lib/types";
+import starterPicks from "../config/cover-favorites.json";
+import { coverFavoritesAlbum, type CoverSlide } from "../lib/cover-assets";
+import type { Collection } from "../lib/types";
 import type { PhotoRenditions } from "../lib/photo-renditions";
 
 const moduleId = "virtual:published-photo-renditions";
@@ -22,7 +22,9 @@ export function publishedRenditions(): Plugin {
     name: "published-photo-renditions",
     configResolved(config) { building = config.command === "build"; },
     async buildStart() {
-      const { collection } = JSON.parse(await readFile(new URL("published/collection.json", publicRoot), "utf8"));
+      const { collection }: {collection: Collection} = JSON.parse(await readFile(new URL("published/collection.json", publicRoot), "utf8"));
+      const studioAlbum = coverFavoritesAlbum(collection.albums);
+      const coverIds = new Set(studioAlbum?.photoIds ?? starterPicks.map(pick => pick.id));
       const emitted = new Set<string>();
       renditions = {};
       devAssets.clear();
@@ -38,11 +40,11 @@ export function publishedRenditions(): Plugin {
         }
         return {width: info.width, url: "/" + fileName};
       };
-      for (const photo of collection.photos as Photo[]) {
+      for (const photo of collection.photos) {
         const source = photo.url;
         if (!/^\/published\/media\/[a-f0-9]{64}\.jpg$/.test(source)) throw new Error("Invalid public photo source: " + source);
-        const favorite = favorites.find(entry => entry.id === photo.id);
-        if (renditions[source] && !favorite) continue;
+        const onCover = coverIds.has(photo.id);
+        if (renditions[source] && !onCover) continue;
         const input = await readFile(new URL(source.slice(1), publicRoot));
         const {width, height} = await sharp(input).metadata();
         if (!width || !height) throw new Error("Missing public photo dimensions: " + source);
@@ -51,7 +53,8 @@ export function publishedRenditions(): Plugin {
           renditions[source] = [];
           for (const w of candidates) renditions[source].push(await emitWebp(sharp(input).resize(w)));
         }
-        if (!favorite) continue;
+        if (!onCover) continue;
+        const preset = starterPicks.find(pick => pick.id === photo.id);
         const wide = [...renditions[source]];
         if (width > wide[wide.length - 1].width) {
           wide.push(await emitWebp(sharp(input).resize(Math.min(width, 2560))));
@@ -59,14 +62,14 @@ export function publishedRenditions(): Plugin {
         // Cut the phone frame from the original so a tall screen downloads only visible pixels.
         const cropWidth = Math.min(width, Math.round(height * 9 / 16));
         const cropHeight = Math.min(height, Math.round(width * 16 / 9));
-        const crop = {width:cropWidth, height:cropHeight, left:Math.round((width-cropWidth)*favorite.focusX/100), top:Math.round((height-cropHeight)/2)};
+        const crop = {width:cropWidth, height:cropHeight, left:Math.round((width-cropWidth)*(preset?.focusX ?? 50)/100), top:Math.round((height-cropHeight)/2)};
         const tall = [];
         for (const w of new Set([Math.min(540,cropWidth), Math.min(960,cropWidth)])) {
           tall.push(await emitWebp(sharp(input).extract(crop).resize(w)));
         }
-        covers.set(photo.id, {title:photo.title, alt:photo.alt || favorite.alt, wide, tall});
+        covers.set(photo.id, {alt:photo.alt || preset?.alt || photo.title, wide, tall});
       }
-      slides = favorites.flatMap(({id}) => covers.get(id) ?? []);
+      slides = [...coverIds].flatMap(id => covers.get(id) ?? []);
       if (building) this.emitFile({type: "asset", fileName: "published/renditions.json", source: JSON.stringify(renditions)});
     },
     configureServer(server) {
