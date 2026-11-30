@@ -1,4 +1,4 @@
-import{a as e,i as t,o as n,r}from"./index-m6nXBGDs.js";import{a as i,n as a,r as o,t as s}from"./crystal-media-CXjC15Xx.js";var c=`<div class="stage">
+import{a as e,i as t,o as n,r}from"./index-1zCCvSXI.js";import{a as i,n as a,r as o,t as s}from"./crystal-media-BmE7Q6d6.js";var c=`<div class="stage">
   <nav class="menu-panel" id="menu-panel" aria-label="Main navigation" inert hidden></nav>
   <button class="menu-toggle" aria-label="Close collections" aria-controls="menu-panel" hidden><i aria-hidden="true"></i></button>
   <div class="sheet">
