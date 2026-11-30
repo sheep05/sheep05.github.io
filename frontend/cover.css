@@ -153,13 +153,17 @@ main{flex:1;min-height:0}.site-footer{display:flex;justify-content:space-between
   left:max(clamp(20px,3vw,54px),env(safe-area-inset-left));
   margin:0; font:400 clamp(32px,4.2vw,72px)/1.05 Caveat,"Segoe Print",cursive;
   white-space:nowrap; text-shadow:0 1px 12px #0006;
+  -webkit-user-select:none; user-select:none; cursor:default;
 }
 .cover-mark {
   --corner:clamp(90px,8.7vw,152px);
   top:0; right:0; width:var(--corner); aspect-ratio:1;
-  background:#fff; clip-path:polygon(0 0,100% 0,100% 100%); pointer-events:none;
+  background-color:#fff; clip-path:polygon(0 0,100% 0,100% 100%); isolation:isolate;
 }
-.cover-mark img { position:absolute; top:8%; right:6%; width:49%; height:auto; mix-blend-mode:multiply; }
+.cover-mark img {
+  position:absolute; z-index:1; top:6%; right:4%; width:59%; height:auto; pointer-events:none;
+  filter:invert(1); mix-blend-mode:difference;
+}
 .cover-enter {
   left:50%; bottom:max(clamp(42px,7svh,88px),env(safe-area-inset-bottom)); transform:translateX(-50%);
   display:inline-flex; align-items:center; justify-content:center; gap:24px; white-space:nowrap;
@@ -168,7 +172,17 @@ main{flex:1;min-height:0}.site-footer{display:flex;justify-content:space-between
   transition:background-color 1s ease-in-out,color 1s ease-in-out,border-color 1s ease-in-out;
 }
 .cover-enter i { flex:none; width:14px; height:14px; background:currentColor; border-radius:50%; }
+@property --cover-corner-tint {
+  syntax:"<percentage>";
+  inherits:false;
+  initial-value:0%;
+}
 @media(hover:hover) and (pointer:fine) {
+  .cover-mark {
+    background-color:color-mix(in oklab, white, #102957 var(--cover-corner-tint));
+    transition:--cover-corner-tint 1.6s linear;
+  }
+  .cover-mark:hover { --cover-corner-tint:100%; }
   .cover-enter:hover { background-color:rgba(255,255,255,.90); border-color:rgba(255,255,255,.9); color:#111; }
 }
 .cover-enter:is(:focus-visible,:active) { background-color:rgba(255,255,255,.90); border-color:rgba(255,255,255,.9); color:#111; }
