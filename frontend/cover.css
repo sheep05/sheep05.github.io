@@ -166,12 +166,12 @@ main{flex:1;min-height:0}.site-footer{display:flex;justify-content:space-between
 }
 .cover-enter {
   left:50%; bottom:max(clamp(42px,7svh,88px),env(safe-area-inset-bottom)); transform:translateX(-50%);
-  display:inline-flex; align-items:center; justify-content:center; gap:1.15em; white-space:nowrap;
-  min-height:2.9em; padding:0 1.6em; border:1px solid rgb(255 255 255 / 25%); border-radius:100px;
-  background:rgba(40,40,40,.35); color:white; font:400 clamp(1.25rem, 1.1rem + .55vw, 2.5rem)/1 Work,Arial,sans-serif; letter-spacing:-.025em;
+  display:inline-flex; align-items:center; justify-content:center; gap:24px; white-space:nowrap;
+  min-height:56px; padding:0 32px; border:1px solid rgb(255 255 255 / 25%); border-radius:100px;
+  background:rgba(40,40,40,.35); color:white; font:400 18px/1 Work,Arial,sans-serif; letter-spacing:-.025em;
   transition:background-color 1s ease-in-out,color 1s ease-in-out,border-color 1s ease-in-out;
 }
-.cover-enter i { flex:none; width:.75em; height:.75em; background:currentColor; border-radius:50%; }
+.cover-enter i { flex:none; width:14px; height:14px; background:currentColor; border-radius:50%; }
 @property --cover-corner-tint {
   syntax:"<percentage>";
   inherits:false;
@@ -191,5 +191,5 @@ main{flex:1;min-height:0}.site-footer{display:flex;justify-content:space-between
 @media(max-width:700px) {
   .cover-mark { --corner:clamp(76px,21vw,100px); }
   .cover-title { top:max(22px,env(safe-area-inset-top)); }
-  .cover-enter { bottom:calc(60px + env(safe-area-inset-bottom)); }
+  .cover-enter { bottom:calc(60px + env(safe-area-inset-bottom)); min-height:50px; padding:0 26px; gap:20px; font-size:17px; }
 }

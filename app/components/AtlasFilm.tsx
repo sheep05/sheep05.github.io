@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { compactCrystal, crystalFile, warmedCrystal } from "@/lib/crystal-media";
+import { pageReady } from "@/lib/page-readiness";
 
 export default function AtlasFilm({ assetBase }: { assetBase: string }) {
   const film = useRef<HTMLVideoElement>(null);
@@ -9,6 +10,25 @@ export default function AtlasFilm({ assetBase }: { assetBase: string }) {
   const [posterOnly, setPosterOnly] = useState(false);
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
+
+  useEffect(() => {
+    const video = film.current;
+    if (!video) return;
+    let active = true;
+    const finish = () => {
+      if (active && video.isConnected) pageReady();
+      active = false;
+    };
+    // The opening frame is usable even on devices that disable autoplay.
+    video.addEventListener('loadeddata', finish, { once: true });
+    const poster = new Image();
+    poster.src = video.poster;
+    void poster.decode().then(finish, finish);
+    return () => {
+      active = false;
+      video.removeEventListener('loadeddata', finish);
+    };
+  }, [assetBase]);
 
   useEffect(() => {
     const video = film.current;

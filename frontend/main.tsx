@@ -1,4 +1,5 @@
 import { beginLoading, installLoadingProgress } from '../lib/loading-progress';
+import { pageFailed } from '../lib/page-readiness';
 import './cursor.css';
 import { publicEntry } from '../lib/public-entry';
 import slides from 'virtual:cover-slides';
@@ -7,9 +8,13 @@ import { coverPhoto, slideSrcset, tallCover } from '../lib/cover-assets';
 installLoadingProgress();
 const entryLoad = beginLoading();
 const finishEntry = () => requestAnimationFrame(() => requestAnimationFrame(() => entryLoad.finish()));
+function failEntry() {
+  entryLoad.finish(true);
+  pageFailed();
+}
 const entry = publicEntry(location.search);
 if (entry === 'gallery') {
-  void import('./gallery').then(finishEntry).catch(() => { entryLoad.finish(true); document.getElementById('root')!.textContent = 'Unable to load this page. Please refresh to try again.'; });
+  void import('./gallery').then(finishEntry).catch(failEntry);
 } else {
   const base = import.meta.env.BASE_URL;
   const opening = slides[0];
@@ -32,5 +37,5 @@ if (entry === 'gallery') {
   if (entry === 'collections') url.hash = 'collections';
   url.searchParams.delete('view');
   history.replaceState(null, '', url);
-  void import('./cover.js').then(finishEntry).catch(() => { entryLoad.finish(true); document.getElementById('root')!.textContent = 'Unable to load this page. Please refresh to try again.'; });
+  void import('./cover.js').then(finishEntry).catch(failEntry);
 }

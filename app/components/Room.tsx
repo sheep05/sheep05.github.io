@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from 'react';
 import { easeStudy, overviewPosition, overviewTarget, type StudyStage } from '@/lib/scene/study-state';
 
 type Props = {
+  onReady?: () => void;
   onStage: (stage: StudyStage) => void;
   featured: { url: string; title: string }[];
 };
@@ -13,6 +14,7 @@ export default function Room(props: Props) {
   const mount=useRef<HTMLDivElement>(null);
   const live=useRef(props);live.current=props;
   const [ready,setReady]=useState(false),[failed,setFailed]=useState(false);
+  useEffect(() => { if (failed) live.current.onReady?.(); }, [failed]);
   const [stage,setStage]=useState<StudyStage>('overview');
   const state=useRef({stage:'overview' as StudyStage,day:false,lamp:true});
   const commands=useRef({inspect:()=>{},redraw:()=>{}});
@@ -157,6 +159,7 @@ export default function Room(props: Props) {
           if(!enhancementsStarted){
             enhancementsStarted=true;
             startup.finish();
+            live.current.onReady?.();
             container.dataset.roomReadyMs=String(Math.round(performance.now()));
             // The base room has rendered and controls are live. Optional assets
             // start on a later task, never inside the startup timeout.

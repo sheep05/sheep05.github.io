@@ -3,6 +3,7 @@ import './cover.css';
 import { installCoverSlideshow } from './cover-slideshow';
 import { installSiteCursor } from '../lib/site-cursor';
 import { scheduleCoverPreload } from '../lib/cover-preload';
+import { beginPageLoad, pageReady, pageFailed } from '../lib/page-readiness';
 
 const base = import.meta.env.BASE_URL;
 document.body.classList.add('design-c');
@@ -13,6 +14,12 @@ const slideshow = installCoverSlideshow(base);
 const entrance = document.querySelector('.cover-enter');
 const toggle=document.querySelector('.menu-toggle'),panel=document.querySelector('.menu-panel'),sheet=document.querySelector('.sheet'),dismiss=document.querySelector('.menu-dismiss');
 let menuCloseTimer;
+function waitForOpeningPhoto() {
+ slideshow.openingReady.then(
+  () => { if (!document.body.classList.contains('menu-open')) pageReady(); },
+  () => { if (!document.body.classList.contains('menu-open')) pageFailed(); },
+ );
+}
 function finishMenuClose(){
  if(document.body.classList.contains('menu-open'))return;
  clearTimeout(menuCloseTimer);
@@ -41,7 +48,14 @@ function setMenu(open,focusFirst=false){
   if(matchMedia('(prefers-reduced-motion:reduce)').matches)finishMenuClose();
   else menuCloseTimer=setTimeout(finishMenuClose,900);
  }
- if(open){(focusFirst ? panel.querySelector('.menu-primary a') : toggle).focus({preventScroll:true});}else entrance.focus({preventScroll:true});
+ if(open) {
+  pageReady();
+  (focusFirst ? panel.querySelector('.menu-primary a') : toggle).focus({preventScroll:true});
+ } else {
+  beginPageLoad();
+  waitForOpeningPhoto();
+  entrance.focus({preventScroll:true});
+ }
  hidePointer();
 }
 entrance.addEventListener('click',event=>setMenu(true,event.detail===0));
@@ -89,6 +103,7 @@ for (const word of letters) {
   }));
 }
 
+waitForOpeningPhoto();
 if(location.hash === '#collections') setMenu(true);
 
 if (import.meta.env.PROD) scheduleCoverPreload(base);

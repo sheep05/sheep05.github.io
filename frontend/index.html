@@ -7,9 +7,168 @@
     <meta name="description" content="Photography by Sheep.">
     <meta name="theme-color" content="#ffffff">
     <link rel="preload" href="/cover/WorkSans-Variable.woff2" as="font" type="font/woff2" crossorigin>
+    <style>
+      #page-loading {
+        position: fixed;
+        inset: 0;
+        z-index: 2147483646;
+        display: flex;
+        overflow: auto;
+        padding: clamp(1.25rem, 5vw, 4rem);
+        box-sizing: border-box;
+        background: #fff;
+        color: #171717;
+        font: 400 1rem/1.5 Work, "Work Sans", system-ui, sans-serif;
+      }
+      #page-loading[hidden], #page-loading button[hidden] { display: none; }
+      #page-loading .connection-notice {
+        width: min(100%, 40rem);
+        margin: auto;
+        padding-bottom: clamp(1.5rem, 3vw, 2rem);
+        border-top: 3px solid currentColor;
+        border-bottom: 1px solid #c8c8c8;
+      }
+      #page-loading .notice-header {
+        display: flex;
+        align-items: center;
+        gap: .55rem;
+        padding-top: .9rem;
+        font-size: .875rem;
+        font-weight: 600;
+      }
+      #page-loading .notice-symbol {
+        display: inline-grid;
+        place-items: center;
+        width: 1.375rem;
+        height: 1.25rem;
+        box-sizing: border-box;
+        padding-top: .24rem;
+        clip-path: polygon(50% 0, 100% 100%, 0 100%);
+        background: #f1b733;
+        color: #231800;
+        font: bold .85rem/1 system-ui, sans-serif;
+      }
+      #page-loading[data-state="failed"] .notice-symbol { background: #ad3025; color: white; }
+      #page-loading h2 {
+        margin: clamp(1.75rem, 4vw, 2.75rem) 0 .75rem;
+        color: inherit;
+        font: 500 clamp(2rem, 1.45rem + 2.2vw, 3rem)/1.06 Work, "Work Sans", system-ui, sans-serif;
+        letter-spacing: -.045em;
+        text-wrap: balance;
+      }
+      #page-loading p { margin: 0; color: #4d4d4d; font-size: clamp(1rem, .95rem + .2vw, 1.125rem); }
+      #page-loading button {
+        min-height: 44px;
+        margin-top: 1.25rem;
+        padding: .6rem 1.25rem;
+        border: 1px solid #171717;
+        border-radius: 2px;
+        background: #171717;
+        color: #fff;
+        font: inherit;
+        cursor: pointer;
+      }
+      #page-loading button:hover { background: #383838; }
+      #page-loading button:focus-visible { outline: 2px solid #171717; outline-offset: 3px; }
+      #page-loading button:disabled { opacity: .65; cursor: wait; }
+      html:has(#page-loading:not([hidden])) { overflow: hidden; }
+    </style>
   </head>
   <body>
     <div id="root"></div>
+    <div id="page-loading" hidden>
+      <div class="connection-notice">
+        <div class="notice-header">
+          <span class="notice-symbol" aria-hidden="true">!</span>Connection notice
+        </div>
+        <div role="status" aria-live="polite" aria-atomic="true">
+          <h2></h2>
+          <p></p>
+        </div>
+        <button type="button" hidden>Try again</button>
+      </div>
+    </div>
+    <script>
+      (() => {
+        const root = document.getElementById('root');
+        const overlay = document.getElementById('page-loading');
+        const heading = overlay.querySelector('h2');
+        const description = overlay.querySelector('p');
+        const retry = overlay.querySelector('button');
+        const notices = {
+          checking: ['Verifying the connection…', 'This page will open automatically when it’s ready.'],
+          delayed: ['Loading is taking longer than usual', 'You can keep waiting or try loading the page again.'],
+          failed: ['Unable to load this page', 'Check your internet connection and try again.'],
+        };
+        const failedAssets = new Set();
+        let showTimer, retryTimer, previousFocus;
+        function clearTimers() {
+          clearTimeout(showTimer);
+          clearTimeout(retryTimer);
+        }
+        function show(state) {
+          if (overlay.hidden) previousFocus = root.contains(document.activeElement) ? document.activeElement : null;
+          overlay.hidden = false;
+          root.inert = true;
+          overlay.dataset.state = state;
+          heading.textContent = notices[state][0];
+          description.textContent = notices[state][1];
+          retry.hidden = state === 'checking';
+        }
+        function start() {
+          clearTimers();
+          if (overlay.hidden) showTimer = setTimeout(() => show('checking'), 650);
+          else show('checking');
+          retryTimer = setTimeout(() => show('delayed'), 15000);
+        }
+        function ready() {
+          clearTimers();
+          failedAssets.clear();
+          root.inert = false;
+          overlay.hidden = true;
+          if (previousFocus?.isConnected) previousFocus.focus({ preventScroll: true });
+          previousFocus = null;
+        }
+        function failed() {
+          clearTimers();
+          if (!failedAssets.size) {
+            for (const link of document.querySelectorAll('link[rel="modulepreload"]')) failedAssets.add(link.href);
+          }
+          show('failed');
+        }
+        window.addEventListener('page-loading', start);
+        window.addEventListener('page-ready', ready);
+        window.addEventListener('page-failed', failed);
+        window.addEventListener('error', event => {
+          const resource = event.target;
+          if (resource instanceof HTMLScriptElement && resource.type === 'module') {
+            failedAssets.add(resource.src);
+            failed();
+          } else if (resource instanceof HTMLLinkElement && ['modulepreload', 'stylesheet'].includes(resource.rel)) {
+            failedAssets.add(resource.href);
+          }
+        }, true);
+        retry.addEventListener('click', async () => {
+          // WebKit can reuse a failed module request even across a reload.
+          if (failedAssets.size) {
+            retry.disabled = true;
+            const controller = new AbortController();
+            const deadline = setTimeout(() => controller.abort(), 3000);
+            try {
+              await Promise.allSettled([...failedAssets].map(async url => {
+                const response = await fetch(url, { cache: 'reload', signal: controller.signal });
+                if (response.ok) await response.arrayBuffer();
+              }));
+            } finally {
+              clearTimeout(deadline);
+              retry.disabled = false;
+            }
+          }
+          if (!overlay.hidden) location.reload();
+        });
+        start();
+      })();
+    </script>
     <script type="module" src="/main.tsx"></script>
   </body>
 </html>

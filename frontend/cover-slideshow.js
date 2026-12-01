@@ -96,16 +96,16 @@ export function installCoverSlideshow(base) {
   const first = picture(slides[0], true);
   first.classList.add('shown');
   stage.append(first);
-  first.querySelector('img').decode().catch(() => {
-    if (slides[0]) {
-      unavailable.add(0);
-      const fallback = picture(null, true);
-      fallback.classList.add('shown');
-      first.replaceWith(fallback);
-    }
-  }).finally(() => { ready = true; schedule(); });
+  const openingReady = first.querySelector('img').decode().catch(error => {
+    if (!slides[0]) throw error;
+    unavailable.add(0);
+    const fallback = picture(null, true);
+    fallback.classList.add('shown');
+    first.replaceWith(fallback);
+    return fallback.querySelector('img').decode();
+  }).then(() => { ready = true; schedule(); });
   document.addEventListener('visibilitychange', schedule);
   motion.addEventListener('change', schedule);
   schedule();
-  return { setMenuOpen(open) { menuOpen = open; schedule(); } };
+  return { openingReady, setMenuOpen(open) { menuOpen = open; schedule(); } };
 }

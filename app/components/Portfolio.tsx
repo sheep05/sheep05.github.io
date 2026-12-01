@@ -1,7 +1,8 @@
 "use client";
 import { albumPhotoSizes, inlinePhoto } from "@/lib/photo-renditions";
 import { observePhotoReveal, observeScrollReveal } from "@/lib/scroll-reveal";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useLayoutEffect, useRef } from "react";
+import { beginPageLoad, pageReady } from "@/lib/page-readiness";
 import type { Collection, Album, Photo } from "@/lib/types";
 import Room from "./Room";
 import type { StudyStage } from "@/lib/scene/study-state";
@@ -64,6 +65,34 @@ export default function Portfolio({
   const [info, setInfo] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const main = useRef<HTMLElement>(null);
+  const lastPage = useRef<string | null>(null);
+  useLayoutEffect(() => {
+    if (!coverUrl || !main.current) return;
+    const page = JSON.stringify([view, view === "album" ? activeId : null, view === "all" ? region : null]);
+    if (lastPage.current !== null && lastPage.current !== page) beginPageLoad();
+    lastPage.current = page;
+    // These views signal from the crystal and the first rendered room frame.
+    if (view === "scenes" || view === "studio") return;
+    const image = main.current.querySelector('img');
+    if (!image || image.getBoundingClientRect().top >= window.innerHeight) {
+      pageReady();
+      return;
+    }
+    let current = true;
+    const finish = () => { if (current) pageReady(); };
+    const loaded = () => { void image.decode().then(finish, finish); };
+    // A missing photo still leaves a usable gallery and collection navigation.
+    if (image.complete) loaded();
+    else {
+      image.addEventListener('load', loaded, {once: true});
+      image.addEventListener('error', finish, {once: true});
+    }
+    return () => {
+      current = false;
+      image.removeEventListener('load', loaded);
+      image.removeEventListener('error', finish);
+    };
+  }, [view, activeId, region, coverUrl]);
   const active: Album | undefined = country ? {
     id: `region-${region}`, title: country,
     description: listedAlbums.length===1 ? listedAlbums[0].description : "",
@@ -240,6 +269,7 @@ export default function Portfolio({
             </div>
             <div className="scene-wrap">
               <Room
+                onReady={coverUrl ? pageReady : undefined}
                 featured={albums
                   .map((a) => ({
                     url: cover(a)?.thumb || "",
