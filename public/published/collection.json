@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "contentHash": "1044b950b9903093167d474e7ee784ec2c3b3657f31f86d54a3a1a8a79d04407",
-  "publishedAt": "2026-11-19T07:48:48.293Z",
+  "contentHash": "bbc3656a718fc6d049822878a765afb7c51ca09aa1b54e88d1b9923b9f70bfd6",
+  "publishedAt": "2026-12-01T03:11:52.621Z",
   "collection": {
     "settings": {
       "name": "Sheep's Photograghy",
@@ -103,7 +103,11 @@
           "ae35d837-bdef-43e7-8a1b-8bbaca85b69b",
           "a8e6357b-2eef-4c98-84a7-93e513fcd5b7",
           "71825cae-d88f-4df2-b5f6-c75f7359235c",
-          "95ad748c-4452-4105-962e-aa3ca12fb1b2"
+          "95ad748c-4452-4105-962e-aa3ca12fb1b2",
+          "6080c31f-b518-4463-b0c7-c0546b480bef",
+          "5fb43256-4824-448d-a178-a2a0ff86850f",
+          "b495f1bd-f5cd-4553-8866-376ff8487763",
+          "9bcb5611-1fdc-4dbd-8b20-d387c92c6c81"
         ]
       },
       {
@@ -141,9 +145,81 @@
           "7ae4543c-5031-437f-814b-6570d426d789",
           "0007346c-68e5-4700-9e30-080bd953729d"
         ]
+      },
+      {
+        "id": "33640ca7-d81a-4427-8971-bd3279822dc4",
+        "title": "Cover Favorites",
+        "description": "Photographs for the homepage slideshow, in display order.",
+        "position": 6,
+        "chapters": [],
+        "regions": [],
+        "published": true,
+        "coverId": null,
+        "photoIds": [
+          "b495f1bd-f5cd-4553-8866-376ff8487763",
+          "43bf10f4-9d39-4522-90e1-09e7ba11ec9d",
+          "66a85d5c-06be-4ee2-9af9-c02748936e7f",
+          "9bcb5611-1fdc-4dbd-8b20-d387c92c6c81",
+          "1b344774-f791-4127-abeb-1bea2a0064ba",
+          "2fda0042-9bfe-4a7c-a830-755d81734a1c"
+        ]
       }
     ],
     "photos": [
+      {
+        "id": "9bcb5611-1fdc-4dbd-8b20-d387c92c6c81",
+        "title": "After Noon",
+        "caption": "",
+        "alt": "",
+        "width": 3200,
+        "height": 1800,
+        "url": "/published/media/f085958aec090911aaeb775bed023bbdb2306d1d747694cc70fe5cebe0dff901.jpg",
+        "thumb": "/published/media/93613bd17a1a3e69d437f9f85972d4ae05f6fc3d32ee4d71202b10483f600709.jpg",
+        "albumIds": [
+          "59d65198-a7a1-435d-9434-7d0c7a0280c3",
+          "33640ca7-d81a-4427-8971-bd3279822dc4"
+        ]
+      },
+      {
+        "id": "b495f1bd-f5cd-4553-8866-376ff8487763",
+        "title": "Frieren May Come Here Before",
+        "caption": "",
+        "alt": "",
+        "width": 3200,
+        "height": 1800,
+        "url": "/published/media/92abb480794f48f69ee2e0075588e00f7a6c88beb1018eb21ac04f0b4eebd6d9.jpg",
+        "thumb": "/published/media/66beeb386ba4800abe65f82108347efcb3d5a315d56b58b4c327fa9545fd1df9.jpg",
+        "albumIds": [
+          "59d65198-a7a1-435d-9434-7d0c7a0280c3",
+          "33640ca7-d81a-4427-8971-bd3279822dc4"
+        ]
+      },
+      {
+        "id": "5fb43256-4824-448d-a178-a2a0ff86850f",
+        "title": "Valley",
+        "caption": "",
+        "alt": "IMG_8065",
+        "width": 2133,
+        "height": 3200,
+        "url": "/published/media/46cefd4e650fbf5033881a5510f46403ec25cb590f8fe277a5da38e4f275f9e3.jpg",
+        "thumb": "/published/media/31a16a58cdbfc3692f689c597fbc64f9f9465c51b481678bb2ac4bfe451e1ada.jpg",
+        "albumIds": [
+          "59d65198-a7a1-435d-9434-7d0c7a0280c3"
+        ]
+      },
+      {
+        "id": "6080c31f-b518-4463-b0c7-c0546b480bef",
+        "title": "Trajectory",
+        "caption": "",
+        "alt": "IMG_8064",
+        "width": 2133,
+        "height": 3200,
+        "url": "/published/media/00ae15dd82ee95ab2257bac52b7daf40a2b87d2ad093749088a383edfa802932.jpg",
+        "thumb": "/published/media/0df1bc2d5cf9b56bbd9b1ace4920b978956d8e238341785b43620fedcf565448.jpg",
+        "albumIds": [
+          "59d65198-a7a1-435d-9434-7d0c7a0280c3"
+        ]
+      },
       {
         "id": "7ae4543c-5031-437f-814b-6570d426d789",
         "title": "Burning Red",
@@ -193,7 +269,8 @@
         "url": "/published/media/4726840a281f07115b7451844526c08f6849300d33d9e260d3000bb1643660d5.jpg",
         "thumb": "/published/media/32112f97e496e433a6e98e85d2dfd7ad0c2c36193e44db80d20c246a1e6283b3.jpg",
         "albumIds": [
-          "fec09424-f641-4fe2-8265-3da1b87949eb"
+          "fec09424-f641-4fe2-8265-3da1b87949eb",
+          "33640ca7-d81a-4427-8971-bd3279822dc4"
         ]
       },
       {
@@ -441,7 +518,8 @@
         "url": "/published/media/41561714e936b13a169e6598a4786f2f59ed92eadd1025f1800e46b89946fc0d.jpg",
         "thumb": "/published/media/04a31e09c6f90da9e2ac391ed1c07f06c30663eeb92e52c802e97753bd93f0cd.jpg",
         "albumIds": [
-          "fec09424-f641-4fe2-8265-3da1b87949eb"
+          "fec09424-f641-4fe2-8265-3da1b87949eb",
+          "33640ca7-d81a-4427-8971-bd3279822dc4"
         ]
       },
       {
@@ -493,7 +571,8 @@
         "url": "/published/media/c2a70c14d477918a84e3f5c2de5869b086d933697d043f56978788d093eeb1c5.jpg",
         "thumb": "/published/media/31f9763ac0e3d6b2760ee48a02cf42c583a5c2a7735028f117ef550b4c6562e0.jpg",
         "albumIds": [
-          "fec09424-f641-4fe2-8265-3da1b87949eb"
+          "fec09424-f641-4fe2-8265-3da1b87949eb",
+          "33640ca7-d81a-4427-8971-bd3279822dc4"
         ]
       },
       {
@@ -558,7 +637,8 @@
         "url": "/published/media/174dede8cb653dd6f6847b8db019f1caab5d0fa5eabc4d3b0ac06b68b12622f1.jpg",
         "thumb": "/published/media/56ca312aaabbbb063ed8138ae2f5e7bb376a845972b00268b04efa0e19757244.jpg",
         "albumIds": [
-          "0c0a2598-eff3-4a8e-be11-4baf17f8d2d0"
+          "0c0a2598-eff3-4a8e-be11-4baf17f8d2d0",
+          "33640ca7-d81a-4427-8971-bd3279822dc4"
         ]
       },
       {

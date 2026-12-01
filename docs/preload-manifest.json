@@ -9,7 +9,7 @@
     ]
   },
   "../lib/scene/study-materials.ts": {
-    "file": "assets/study-materials-C0ARy4qf.js",
+    "file": "assets/study-materials-Ch-mfQx9.js",
     "name": "study-materials",
     "src": "../lib/scene/study-materials.ts",
     "isDynamicEntry": true,
@@ -58,8 +58,8 @@
       "../node_modules/three/build/three.module.js"
     ]
   },
-  "_crystal-media-C_DF-hU_.js": {
-    "file": "assets/crystal-media-C_DF-hU_.js",
+  "_crystal-media-BlzdFe3O.js": {
+    "file": "assets/crystal-media-BlzdFe3O.js",
     "name": "crystal-media",
     "imports": [
       "index.html"
@@ -81,26 +81,26 @@
     "name": "study-state"
   },
   "cover.js": {
-    "file": "assets/cover-B-ddEYFc.js",
+    "file": "assets/cover-rYwZiQTD.js",
     "name": "cover",
     "src": "cover.js",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_crystal-media-C_DF-hU_.js"
+      "_crystal-media-BlzdFe3O.js"
     ],
     "css": [
       "assets/cover-CvOdYYtw.css"
     ]
   },
   "gallery.tsx": {
-    "file": "assets/gallery-BIZ2q56j.js",
+    "file": "assets/gallery-CvjrQJ4l.js",
     "name": "gallery",
     "src": "gallery.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_crystal-media-C_DF-hU_.js",
+      "_crystal-media-BlzdFe3O.js",
       "_study-state-pFpKfJT3.js",
       "_react-vendor-2GV3LrUv.js"
     ],
@@ -116,7 +116,7 @@
     ]
   },
   "index.html": {
-    "file": "assets/index-B6IbsV8R.js",
+    "file": "assets/index-Cfh33LVh.js",
     "name": "index",
     "src": "index.html",
     "isEntry": true,
