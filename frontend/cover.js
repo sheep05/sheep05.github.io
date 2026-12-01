@@ -50,7 +50,7 @@ function setMenu(open,focusFirst=false){
  }
  if(open) {
   pageReady();
-  (focusFirst ? panel.querySelector('.menu-primary a') : toggle).focus({preventScroll:true});
+  (focusFirst ? panel.querySelector('.menu-primary a') : panel).focus({preventScroll:true});
  } else {
   beginPageLoad();
   waitForOpeningPhoto();
@@ -67,7 +67,7 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Escape'){e.preventDefault();setMenu(false);}
  if(e.key==='Tab'){
   const links=[...panel.querySelectorAll('a'),toggle],first=links[0],last=links[links.length-1];
-  if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+  if(e.shiftKey&&(document.activeElement===first||document.activeElement===panel)){e.preventDefault();last.focus();}
   else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
  }
 });

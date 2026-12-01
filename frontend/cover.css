@@ -51,6 +51,8 @@ main{flex:1;min-height:0}.site-footer{display:flex;justify-content:space-between
 .design-c .menu-toggle>span { position:absolute; right:60px; opacity:1; pointer-events:none; font-size:17px; white-space:nowrap; }
 .design-c .menu-toggle:hover>span,.design-c .menu-toggle:focus-visible>span { opacity:1; }
 .design-c .menu-toggle i { width:12px; height:12px; flex-shrink:0; transform:none; transition:none; will-change:transform; }
+.design-c .menu-panel:focus, .design-c .menu-toggle:focus-visible { outline:none; }
+.design-c .menu-toggle:focus-visible i { outline:2px solid currentColor; outline-offset:4px; }
 .design-c .menu-toggle[aria-expanded=true] i { transform:none; }
 .design-c .menu-panel { display:block; height:70%; padding:22px var(--pad); visibility:hidden; transition:visibility 0s linear 850ms; }
 .design-c.menu-open .menu-panel { visibility:visible; transition-delay:0s; }
