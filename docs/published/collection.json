@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "contentHash": "bbc3656a718fc6d049822878a765afb7c51ca09aa1b54e88d1b9923b9f70bfd6",
-  "publishedAt": "2026-12-01T03:11:52.621Z",
+  "contentHash": "071e13453a21ec15040546ac3a4b13441b3917804ec6aa88db52814ea269da04",
+  "publishedAt": "2026-12-03T01:21:15.608Z",
   "collection": {
     "settings": {
       "name": "Sheep's Photograghy",
@@ -122,28 +122,27 @@
         "published": true,
         "coverId": null,
         "photoIds": [
-          "7b60d03f-daa7-4277-a51d-7b001521d7e5",
-          "71f0d978-dea6-4568-8deb-383b87bc2721",
-          "2fda0042-9bfe-4a7c-a830-755d81734a1c",
-          "799d4127-fcf2-4994-a66a-ec52270743e6",
-          "66a85d5c-06be-4ee2-9af9-c02748936e7f",
           "605e4e05-3d77-4f63-8812-9b9768d132a7",
           "fd2bd0e1-f082-4923-a54a-733ce523a780",
           "481d2724-9f23-4517-a299-df57d8ff6f20",
-          "8f54edca-ae46-4150-bd2a-aa812c07838b",
           "e083717a-5fa7-462b-b843-40e27c06cc7b",
           "23a7bb28-6839-490d-b9b3-0337f129020c",
-          "10d6ecea-6578-45f3-bd9e-d67846e543d6",
           "b39d494f-6ad5-4fcb-88c6-8dcc8b7c12d8",
-          "0bb6b1a1-8f49-4fea-88bd-3bb1db444ebc",
-          "469d8f13-b781-41a1-9624-219d6c751fe4",
-          "8b095715-c303-434b-a0c4-3c1a107b108b",
-          "56a7a524-1a85-4950-b405-e44d63cb691d",
+          "10d6ecea-6578-45f3-bd9e-d67846e543d6",
           "1b344774-f791-4127-abeb-1bea2a0064ba",
+          "56a7a524-1a85-4950-b405-e44d63cb691d",
+          "469d8f13-b781-41a1-9624-219d6c751fe4",
+          "0bb6b1a1-8f49-4fea-88bd-3bb1db444ebc",
           "282ec247-7273-4a02-864c-423ec1c648e2",
-          "fb412db8-f2f4-4371-aef7-3c2b26196df5",
+          "71f0d978-dea6-4568-8deb-383b87bc2721",
+          "2fda0042-9bfe-4a7c-a830-755d81734a1c",
+          "799d4127-fcf2-4994-a66a-ec52270743e6",
+          "8f54edca-ae46-4150-bd2a-aa812c07838b",
+          "8b095715-c303-434b-a0c4-3c1a107b108b",
+          "7b60d03f-daa7-4277-a51d-7b001521d7e5",
+          "0007346c-68e5-4700-9e30-080bd953729d",
           "7ae4543c-5031-437f-814b-6570d426d789",
-          "0007346c-68e5-4700-9e30-080bd953729d"
+          "fb412db8-f2f4-4371-aef7-3c2b26196df5"
         ]
       },
       {
@@ -156,11 +155,12 @@
         "published": true,
         "coverId": null,
         "photoIds": [
+          "481d2724-9f23-4517-a299-df57d8ff6f20",
           "b495f1bd-f5cd-4553-8866-376ff8487763",
           "43bf10f4-9d39-4522-90e1-09e7ba11ec9d",
-          "66a85d5c-06be-4ee2-9af9-c02748936e7f",
-          "9bcb5611-1fdc-4dbd-8b20-d387c92c6c81",
+          "605e4e05-3d77-4f63-8812-9b9768d132a7",
           "1b344774-f791-4127-abeb-1bea2a0064ba",
+          "9bcb5611-1fdc-4dbd-8b20-d387c92c6c81",
           "2fda0042-9bfe-4a7c-a830-755d81734a1c"
         ]
       }
@@ -261,7 +261,7 @@
       },
       {
         "id": "1b344774-f791-4127-abeb-1bea2a0064ba",
-        "title": "My Lovely Wallpaper",
+        "title": "My Wallpaper",
         "caption": "",
         "alt": "",
         "width": 3200,
@@ -452,7 +452,8 @@
         "url": "/published/media/f69c08268396aca22b0704a0b4f93a019452e19bbe87a93212af7c5a0b471eae.jpg",
         "thumb": "/published/media/22ef776ac7d950cec925490d1ccc7964e6080848c6a95d6a1a3821ac6e2e84da.jpg",
         "albumIds": [
-          "fec09424-f641-4fe2-8265-3da1b87949eb"
+          "fec09424-f641-4fe2-8265-3da1b87949eb",
+          "33640ca7-d81a-4427-8971-bd3279822dc4"
         ]
       },
       {
@@ -504,19 +505,6 @@
         "height": 2133,
         "url": "/published/media/d0adf410c42111fb1125ad03869369f39c2ae87ac3bdfd350f52bff29a7ef71b.jpg",
         "thumb": "/published/media/cc7732bda6c8e9a5ae359caf66a6db794059c27e6dbded78c85964ecae1ae659.jpg",
-        "albumIds": [
-          "fec09424-f641-4fe2-8265-3da1b87949eb"
-        ]
-      },
-      {
-        "id": "66a85d5c-06be-4ee2-9af9-c02748936e7f",
-        "title": "Leave",
-        "caption": "",
-        "alt": "Melaka Mountain",
-        "width": 2133,
-        "height": 3200,
-        "url": "/published/media/41561714e936b13a169e6598a4786f2f59ed92eadd1025f1800e46b89946fc0d.jpg",
-        "thumb": "/published/media/04a31e09c6f90da9e2ac391ed1c07f06c30663eeb92e52c802e97753bd93f0cd.jpg",
         "albumIds": [
           "fec09424-f641-4fe2-8265-3da1b87949eb",
           "33640ca7-d81a-4427-8971-bd3279822dc4"
