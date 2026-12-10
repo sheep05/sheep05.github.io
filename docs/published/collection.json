@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "contentHash": "071e13453a21ec15040546ac3a4b13441b3917804ec6aa88db52814ea269da04",
-  "publishedAt": "2026-12-03T01:21:15.608Z",
+  "contentHash": "21ae38e8bc8d5d6e82fd1b3b8d4858d0f4d7e89ba398e3e2b5e1387599faa61c",
+  "publishedAt": "2026-12-10T09:13:48.606Z",
   "collection": {
     "settings": {
       "name": "Sheep's Photograghy",
@@ -163,9 +163,121 @@
           "9bcb5611-1fdc-4dbd-8b20-d387c92c6c81",
           "2fda0042-9bfe-4a7c-a830-755d81734a1c"
         ]
+      },
+      {
+        "id": "1bc3269f-f3f9-4c7e-90a0-232c173a9323",
+        "title": "Portraits",
+        "description": "",
+        "position": 7,
+        "chapters": [
+          "portraits"
+        ],
+        "regions": [],
+        "published": true,
+        "coverId": null,
+        "photoIds": [
+          "5cac7e40-e7af-4787-9bdb-02682db2f260",
+          "238c9b88-1096-4cde-8ebc-431826da2b2a",
+          "69a19d47-8b03-4366-a89b-49c317dbcd71",
+          "a1f16e59-4b9b-461d-a74c-a59fe25fe2fd",
+          "14d3abf1-6450-4d18-aaf5-09de585bee7e",
+          "12a3fc24-883c-4ac7-bb1d-9ee974bd817e",
+          "f03731ff-69bc-4628-b073-13499334c248"
+        ]
       }
     ],
     "photos": [
+      {
+        "id": "a1f16e59-4b9b-461d-a74c-a59fe25fe2fd",
+        "title": "Afternoon",
+        "caption": "",
+        "alt": "",
+        "width": 2133,
+        "height": 3200,
+        "url": "/published/media/a9f6ed1efd421b928db3af65a139070fb1a033d337f1de1406dabd658199daa3.jpg",
+        "thumb": "/published/media/715cce8d6e602f860f05e0f841041dc89d39e73b54b7032c5bab1c76db261c72.jpg",
+        "albumIds": [
+          "1bc3269f-f3f9-4c7e-90a0-232c173a9323"
+        ]
+      },
+      {
+        "id": "69a19d47-8b03-4366-a89b-49c317dbcd71",
+        "title": "Vibe",
+        "caption": "",
+        "alt": "",
+        "width": 3200,
+        "height": 2133,
+        "url": "/published/media/df80ac831e9895acc956970cb68330a94f95e94daa46e668062c3ec50312cec0.jpg",
+        "thumb": "/published/media/7d1dd25c1008604bbe8419c48700dc329c0b894ac42a7e2b8109cd420c0d2415.jpg",
+        "albumIds": [
+          "1bc3269f-f3f9-4c7e-90a0-232c173a9323"
+        ]
+      },
+      {
+        "id": "14d3abf1-6450-4d18-aaf5-09de585bee7e",
+        "title": "Shade",
+        "caption": "",
+        "alt": "20260228-DSCF1747-compressed",
+        "width": 2133,
+        "height": 3200,
+        "url": "/published/media/9a3db467e956427d042da42d15ce32680700386385aac3fa791e7425bcead284.jpg",
+        "thumb": "/published/media/7ada145889d634c53ccc815e113de7a231b086b58f564c7cf4b7f5e67c9899e3.jpg",
+        "albumIds": [
+          "1bc3269f-f3f9-4c7e-90a0-232c173a9323"
+        ]
+      },
+      {
+        "id": "f03731ff-69bc-4628-b073-13499334c248",
+        "title": "",
+        "caption": "",
+        "alt": "20260228-DSCF1741-compressed",
+        "width": 2133,
+        "height": 3200,
+        "url": "/published/media/76cdcf78d098c5302e4f0399c3e6ef8e0dc8dc8ab1806ecfa473a8128d29efc4.jpg",
+        "thumb": "/published/media/c010958ae226802593dc67b3708f305d1e8b31e8cd1bc4036006cb0db24db3ba.jpg",
+        "albumIds": [
+          "1bc3269f-f3f9-4c7e-90a0-232c173a9323"
+        ]
+      },
+      {
+        "id": "12a3fc24-883c-4ac7-bb1d-9ee974bd817e",
+        "title": "Thinker",
+        "caption": "",
+        "alt": "20260228-DSCF1727-compressed",
+        "width": 2133,
+        "height": 3200,
+        "url": "/published/media/a9cfa5bf35f2f72b14f7c1a8864898d7a5de109859107e9351ed9de7fd649362.jpg",
+        "thumb": "/published/media/a37258753e8bec016f88746fedd1cd3af25f260eb5018714c1cc1ec585eb94c2.jpg",
+        "albumIds": [
+          "1bc3269f-f3f9-4c7e-90a0-232c173a9323"
+        ]
+      },
+      {
+        "id": "238c9b88-1096-4cde-8ebc-431826da2b2a",
+        "title": "",
+        "caption": "",
+        "alt": "20260222-DSCF1683-compressed",
+        "width": 3200,
+        "height": 2133,
+        "url": "/published/media/c995d3a7536149a7a5606bbfde157f3eb44ae58cde60c79e7ae7b7789a1cf87c.jpg",
+        "thumb": "/published/media/746baefa4094eca91fccf34bd723540b4579aa2e3033260e28b17eb3d7a348db.jpg",
+        "albumIds": [
+          "1bc3269f-f3f9-4c7e-90a0-232c173a9323"
+        ]
+      },
+      {
+        "id": "5cac7e40-e7af-4787-9bdb-02682db2f260",
+        "title": "",
+        "caption": "",
+        "alt": "20260222-DSCF1669-compressed",
+        "width": 2133,
+        "height": 3200,
+        "url": "/published/media/a0ed5e8597afd00805403cc579b4533e6b1ee700a5832fe353a12455b1500434.jpg",
+        "thumb": "/published/media/9fd1bc49ab70631f11ed5e46fd277741846f7d031157b132f73a4d1b424e10a4.jpg",
+        "albumIds": [
+          "1bc3269f-f3f9-4c7e-90a0-232c173a9323"
+        ]
+      },
       {
         "id": "9bcb5611-1fdc-4dbd-8b20-d387c92c6c81",
         "title": "After Noon",
