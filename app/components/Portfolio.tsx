@@ -1,15 +1,16 @@
 "use client";
-import { albumPhotoSizes, inlinePhoto } from "@/lib/photo-renditions";
+import { inlinePhoto } from "@/lib/photo-renditions";
 import { observePhotoReveal, observeScrollReveal } from "@/lib/scroll-reveal";
 import { useState, useEffect, useLayoutEffect, useRef } from "react";
 import { beginPageLoad, pageReady } from "@/lib/page-readiness";
 import type { Collection, Album, Photo } from "@/lib/types";
 import Room from "./Room";
+import AlbumSequence from "./AlbumSequence";
 import type { StudyStage } from "@/lib/scene/study-state";
 import CollectionFooter from "./CollectionFooter";
 import ChapterIndex from "./ChapterIndex";
 import StreetGallery from "./StreetGallery";
-import { atRegion, chapters, inChapter, regions } from "@/lib/catalog";
+import { atRegion, inChapter, regions } from "@/lib/catalog";
 import Atlas from "./Atlas";
 import { galleryRoute } from "@/lib/public-entry";
 import { sampleCollection } from "@/lib/samples";
@@ -61,7 +62,7 @@ export default function Portfolio({
   const [albumContext, setAlbumContext] = useState<{ view: string; region: string | null }>({ view: initialRoute?.from || "collection", region: initialRoute?.region || null });
   const country = view === "all" && region ? regions.find(r => r.id === region)?.name || region : null;
   const listedAlbums = country ? albums.filter(a => inChapter(a, "scenes") && atRegion(a, region!)) : view === "portraits" || view === "street" ? albums.filter(a => inChapter(a, view)) : albums;
-  const chapter = chapters.find(c => c.id === view);
+  const galleryTitle = view === "portraits" ? "Portraits" : country;
   const [info, setInfo] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const main = useRef<HTMLElement>(null);
@@ -93,8 +94,8 @@ export default function Portfolio({
       image.removeEventListener('error', finish);
     };
   }, [view, activeId, region, coverUrl]);
-  const active: Album | undefined = country ? {
-    id: `region-${region}`, title: country,
+  const active: Album | undefined = galleryTitle ? {
+    id: country ? `region-${region}` : "portraits", title: galleryTitle,
     description: listedAlbums.length===1 ? listedAlbums[0].description : "",
     photoIds: [...new Set(listedAlbums.flatMap(a=>a.photoIds))],
     position: 0, published: true, coverId: null,
@@ -160,6 +161,7 @@ export default function Portfolio({
       .map((id) => photos.find((p) => p.id === id))
       .filter(Boolean) as Photo[];
   }
+  const galleryPhotos = active ? albumPhotos(active) : [];
   function cover(a: Album) {
     return photos.find((p) => p.id === a.coverId) || albumPhotos(a)[0];
   }
@@ -287,13 +289,12 @@ export default function Portfolio({
           <StreetGallery photos={[...new Set(listedAlbums.flatMap(a => a.photoIds))]
             .map(id => photos.find(p => p.id === id)).filter(p => p !== undefined)} onOpen={open} />
         </>}
-        {!country && ["all", "portraits"].includes(view) && (
+        {view === "all" && !country && (
           <section className="collection-page">
             {collectionNotice}
             <div ref={observeScrollReveal} className="collection-heading">
               <h1>
-                {chapter ? chapter.title : "Collected"}
-                {!chapter && <><br /><em>moments.</em></>}
+                Collected<br /><em>moments.</em>
                 <sup>{String(listedAlbums.length).padStart(2, "0")}</sup>
               </h1>
             </div>
@@ -334,10 +335,11 @@ export default function Portfolio({
             {listedAlbums.length === 0 && !collectionStatus && <Empty owner={initial.isOwner} managementUrl={managementUrl} />}
           </section>
         )}
-        {(view === "album" || country) &&
+        {(view === "album" || galleryTitle) &&
           (active ? (
             <section className="album-page">
-              {!photoRegion && <button
+              {view === "portraits" && collectionNotice}
+              {view === "album" && !photoRegion && <button
                 ref={observeScrollReveal} className="text-link back-link"
                 onClick={() => navigate(country ? "scenes" : albumContext.view, undefined, country ? region : albumContext.region)}
               >
@@ -345,7 +347,7 @@ export default function Portfolio({
               </button>}
               <div ref={observeScrollReveal} className="album-heading">
                 <div>
-                  {!photoRegion && <p className="eyebrow">
+                  {view === "album" && !photoRegion && <p className="eyebrow">
                     {active.sample && "SAMPLE COLLECTION / "}
                     {String(active.photoIds.length).padStart(2, "0")} FRAMES
                   </p>}
@@ -359,35 +361,13 @@ export default function Portfolio({
                   these with your own work in Studio management.
                 </div>
               )}
-              <div className="photo-sequence">
-                {albumPhotos(active).map((p, i) => (
-                  <figure
-                    ref={observePhotoReveal}
-                    className={`photo-frame frame-${i % 4} ${p.height > p.width ? "portrait" : ""}`}
-                    key={p.id}
-                  >
-                    <button
-                      onClick={() => open(albumPhotos(active), i)}
-                      aria-label={`View ${p.title} full screen`}
-                    >
-                      <img
-                        {...inlinePhoto(p, albumPhotoSizes(i, p.height > p.width))}
-                        width={p.width} height={p.height} decoding="async"
-                        alt={p.alt || p.title}
-                        loading={i === 0 ? "eager" : "lazy"}
-                      />
-                      <span className="expand-mark">↗</span>
-                    </button>
-                    <figcaption>
-                      <span>
-                        {String(i + 1).padStart(2, "0")} — {p.title}
-                      </span>
-                      <span>{p.caption}</span>
-                    </figcaption>
-                  </figure>
-                ))}
-              </div>
-              {active.photoIds.length === 0 && (
+              <AlbumSequence photos={galleryPhotos}
+                paired={view === "portraits" || inChapter(active, "portraits")}
+                onOpen={open} />
+              {view === "portraits" && galleryPhotos.length === 0 && !collectionStatus && (
+                <Empty owner={initial.isOwner} managementUrl={managementUrl} />
+              )}
+              {view !== "portraits" && active.photoIds.length === 0 && (
                 <p className="empty">
                   This collection is waiting for its first photograph.
                 </p>

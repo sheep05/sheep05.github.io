@@ -83,6 +83,29 @@ test('collection HTML renders its requested content immediately without a worksh
       assert.ok(!html.includes('Opening the study'));
       if(view==='scenes') assert.ok(!html.includes('Across the atlas'));
     }
+    // Overlapping Portraits albums should open as one ordered photo sequence on the chapter URL.
+    const [first, second, third] = collection.photos;
+    const portraitAlbum = { ...collection.albums[0], title: 'Portrait session', chapters: ['portraits'] };
+    const portraitCollection = { ...collection, settings: { ...collection.settings, showSamples: false }, albums: [
+      { ...portraitAlbum, id: 'portraits-a', photoIds: [second.id, first.id] },
+      { ...portraitAlbum, id: 'portraits-b', photoIds: [first.id, third.id] },
+      { ...portraitAlbum, id: 'street-only', chapters: ['street'], photoIds: [collection.photos[3].id] },
+    ] };
+    const portraits = renderToString(createElement(Portfolio, {
+      initial: portraitCollection, initialRoute: galleryRoute('?view=portraits'), coverUrl: '/',
+    }));
+    assert.doesNotMatch(portraits, /class="collection-row"|class="collection-list"/);
+    assert.equal((portraits.match(/class="photo-frame /g) || []).length, 2);
+    assert.equal((portraits.match(/ photo-pair"/g) || []).length, 1);
+    assert.match(portraits, /<h1>Portraits<\/h1>.*class="photo-sequence"/s);
+    assert.doesNotMatch(portraits, /<figcaption>/);
+    assert.deepEqual([...portraits.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/g)].map(match => match[1]),
+      [second.url, first.url, third.url]);
+    const albumHtml = id => renderToString(createElement(Portfolio, {
+      initial: portraitCollection, initialRoute: galleryRoute(`?album=${id}`), coverUrl: '/',
+    }));
+    assert.match(albumHtml('portraits-a'), / photo-pair"/);
+    assert.match(albumHtml('street-only'), /<figcaption>/);
     const atlas=renderToString(createElement(Portfolio,{initial:collection,initialRoute:galleryRoute('?view=scenes&region=JP'),coverUrl:'/'}));
     assert.ok(!atlas.includes('atlas-selection'));
     assert.ok(!atlas.includes('Interactive Earth'));

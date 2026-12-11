@@ -619,7 +619,19 @@ select {
   grid-column: span 12;
   min-width: 0;
 }
-.photo-frame > button {
+.photo-frame.photo-pair {
+  --pair-gap: clamp(6px, 1vw, 16px);
+  display: grid;
+  gap: var(--pair-gap);
+  width: 100%;
+  justify-self: center;
+  align-items: start;
+}
+.photo-frame > figure {
+  margin: 0;
+  min-width: 0;
+}
+.photo-frame button {
   display: block;
   width: 100%;
   position: relative;
@@ -2692,7 +2704,7 @@ button.atlas-selection:hover .atlas-selection-action { text-decoration: underlin
   .view-scenes .atlas-world:has(.atlas-selection) .atlas-coordinate { display: none; }
 }
 
-.photography-pages :is(.album-page, .photo-sequence, .photo-frame, .photo-frame > button, .lightbox, .lightbox-stage, .lightbox-top, .lightbox-bottom, .photo-details) { background:#fff; color:#000; }
+.photography-pages :is(.album-page, .photo-sequence, .photo-frame, .photo-frame button, .lightbox, .lightbox-stage, .lightbox-top, .lightbox-bottom, .photo-details) { background:#fff; color:#000; }
 .atlas-world-footer { justify-content:flex-end; }
 
 /* Quiet country navigation, with the preview attached to the globe label. */

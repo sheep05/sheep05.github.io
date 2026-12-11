@@ -26,10 +26,10 @@ export function streetPhotoSizes(photo: Photo) {
   return `clamp(${px(180)}px, min(${54 * ratio}svh, ${50 * ratio}vw), ${px(680)}px)`;
 }
 
-export function albumPhotoSizes(index: number, portrait: boolean) {
+export function albumPhotoSizes(index: number, portrait: boolean, widthShare = 1) {
   const frame = index % 4;
   const mobile = frame === 1 || frame === 2 || (frame === 0 && portrait) ? 75 : 90;
   const desktop = [portrait ? 60 : 90, 45, 53, 75][frame];
   const max = Math.round((desktop / 90) * 1320);
-  return `(max-width: 760px) ${mobile}vw, min(${desktop}vw, ${max}px)`;
+  return `(max-width: 760px) ${Math.ceil(mobile * widthShare)}vw, min(${Math.ceil(desktop * widthShare)}vw, ${Math.ceil(max * widthShare)}px)`;
 }
